@@ -553,17 +553,18 @@ blockquote { font-size: 15.5px; line-height: 1.6; color: var(--ink); }
 /* ===================== Мобильная версия, проход 2 ===================== */
 
 /* Цифры 3 / 8 / 6: ровные цифры Inter (у Playfair цифры «прыгают» вверх-вниз) и выравнивание по верху */
-.num b { font-family: var(--sans); font-style: normal; font-weight: 600; letter-spacing: -.03em; }
 @media (max-width: 699px) {
   .num { justify-content: flex-start; }
-  .num b { font-size: 38px; line-height: 1; }
+  .num b { font-family: var(--sans); font-style: normal; font-weight: 600; letter-spacing: -.03em; font-size: 38px; line-height: 1; }
 }
 
 /* Фото боксов — карточки в белой рамке, слегка повёрнуты, лента едет медленнее */
-.gallery-track { padding: 10px 0 14px; animation-duration: 70s; }
-.gallery img { background: #fff; padding: 5px; border-radius: 14px; box-shadow: 0 8px 18px rgba(90, 45, 20, .13); }
-.gallery img:nth-child(odd) { rotate: -2deg; }
-.gallery img:nth-child(even) { rotate: 2deg; translate: 0 6px; }
+@media (max-width: 699px) {
+  .gallery-track { padding: 10px 0 14px; animation-duration: 70s; }
+  .gallery img { background: #fff; padding: 5px; border-radius: 14px; box-shadow: 0 8px 18px rgba(90, 45, 20, .13); }
+  .gallery img:nth-child(odd) { rotate: -2deg; }
+  .gallery img:nth-child(even) { rotate: 2deg; translate: 0 6px; }
+}
 
 @media (max-width: 699px) {
   /* «Кому подойдёт»: сначала значок, рядом заголовок, ниже текст */
