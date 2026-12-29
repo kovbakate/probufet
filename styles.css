@@ -671,3 +671,35 @@ html { overflow-x: hidden; }
   .who h3 { grid-column: 2; font-size: 21px; margin: 0; }
   .who p { grid-column: 1 / -1; margin: 0; font-size: 14px; }
 }
+
+/* ============ Типографика, вариант А: выразительнее на тех же шрифтах ============ */
+.eyebrow { display: block; margin: 0 0 8px; font-family: var(--sans); font-size: 11.5px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); }
+.eyebrow-light { color: #FFE2D0; }
+#materials .eyebrow { text-align: center; }
+.h2 { font-weight: 700; font-size: 31px; line-height: 1.06; letter-spacing: -.01em; text-wrap: balance; }
+.h2 em { font-style: italic; font-weight: 600; color: var(--accent); }
+.h-light em { color: #FFE2D0; }
+.author-head .eyebrow { margin-bottom: 10px; }
+
+/* названия пунктов — курсивом, как на референсе */
+.acc-title, .mat-list h3, .steps h3 { font-style: italic; }
+.faq .acc-title { font-style: normal; }
+
+/* текст под заголовками — светлее и воздушнее */
+.lead, .who p, .mat-list p, .steps p, .acc > ul, .faq .acc > p { color: #5E534B; line-height: 1.6; }
+.who p { opacity: 1; }
+
+@media (min-width: 900px) {
+  .h2 { font-size: 46px; }
+  .eyebrow { font-size: 12.5px; }
+}
+
+/* ============ Цена, кнопка и Telegram — на одном уровне ============ */
+.price-value { display: flex; align-items: center; }
+.price-value [data-price] { position: relative; top: -.06em; }   /* цифры Playfair «свисают» — чуть поднимаем */
+@media (min-width: 900px) {
+  .price-bar { justify-content: center; align-items: center; gap: 40px; }
+  .price-value { padding-right: 40px; border-right: 1px solid rgba(255,255,255,.4); line-height: 1; }
+  .buy-col { flex-direction: row; align-items: center; gap: 22px; min-width: 0; width: auto; }
+  .buy-col .btn { width: auto; }
+}
