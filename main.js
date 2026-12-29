@@ -94,6 +94,38 @@
   const onScroll = () => header.classList.toggle("scrolled", window.scrollY > 8);
   window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
 
+  /* ---------- Маршрут через 6 шагов на телефоне (зигзаг + бегущая стрелка) ---------- */
+  function drawRoute() {
+    const path = document.querySelector(".path");
+    if (!path) return;
+    const old = path.querySelector(".route");
+    if (old) old.remove();
+    if (window.innerWidth >= 700) return;
+    // offsetLeft/offsetTop не зависят от анимации появления (сдвига) — линия всегда точно через центры фото
+    const pr = { width: path.clientWidth, height: path.clientHeight };
+    const posIn = (el) => { let x = 0, y = 0, n = el; while (n && n !== path) { x += n.offsetLeft; y += n.offsetTop; n = n.offsetParent; } return [x, y]; };
+    const pts = Array.from(path.querySelectorAll(".path-dot")).map((d) => {
+      const [x, y] = posIn(d);
+      return [x + d.offsetWidth / 2, y + d.offsetHeight / 2];
+    });
+    if (pts.length < 2) return;
+    let d = "M" + pts[0][0] + " " + pts[0][1];
+    for (let i = 1; i < pts.length; i++) {
+      const [x0, y0] = pts[i - 1], [x1, y1] = pts[i], k = (y1 - y0) * 0.55;
+      d += " C" + x0 + " " + (y0 + k) + " " + x1 + " " + (y1 - k) + " " + x1 + " " + y1;
+    }
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const svg = '<svg class="route" viewBox="0 0 ' + pr.width + " " + pr.height + '" aria-hidden="true">' +
+      '<path class="line" d="' + d + '"/>' +
+      (reduce ? "" : '<path class="arrow" d="M-8 -6 L8 0 L-8 6 Z"><animateMotion dur="10s" repeatCount="indefinite" rotate="auto" path="' + d + '"/></path>') +
+      "</svg>";
+    path.insertAdjacentHTML("beforeend", svg);
+  }
+  window.addEventListener("load", drawRoute);
+  window.addEventListener("resize", () => { clearTimeout(window.__routeT); window.__routeT = setTimeout(drawRoute, 150); });
+  document.querySelectorAll(".path-dot img").forEach((img) => img.addEventListener("load", drawRoute));
+  setTimeout(drawRoute, 300);
+
   /* ---------- Плавное появление блоков ---------- */
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if ("IntersectionObserver" in window && !reduceMotion) {

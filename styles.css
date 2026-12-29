@@ -549,3 +549,52 @@ blockquote { font-size: 15.5px; line-height: 1.6; color: var(--ink); }
   .hero-img { inset: 0; left: 0; width: 100%; height: 100%; object-fit: cover; object-position: 10% 50%; -webkit-mask-image: none; mask-image: none; }
   .hero-text { max-width: 58%; }
 }
+
+/* ===================== Мобильная версия, проход 2 ===================== */
+
+/* Цифры 3 / 8 / 6: ровные цифры Inter (у Playfair цифры «прыгают» вверх-вниз) и выравнивание по верху */
+.num b { font-family: var(--sans); font-style: normal; font-weight: 600; letter-spacing: -.03em; }
+@media (max-width: 699px) {
+  .num { justify-content: flex-start; }
+  .num b { font-size: 38px; line-height: 1; }
+}
+
+/* Фото боксов — карточки в белой рамке, слегка повёрнуты, лента едет медленнее */
+.gallery-track { padding: 10px 0 14px; animation-duration: 70s; }
+.gallery img { background: #fff; padding: 5px; border-radius: 14px; box-shadow: 0 8px 18px rgba(90, 45, 20, .13); }
+.gallery img:nth-child(odd) { rotate: -2deg; }
+.gallery img:nth-child(even) { rotate: 2deg; translate: 0 6px; }
+
+@media (max-width: 699px) {
+  /* «Кому подойдёт»: сначала значок, рядом заголовок, ниже текст */
+  .who article { display: grid; grid-template-columns: 46px minmax(0, 1fr); column-gap: 12px; row-gap: 6px; align-items: center; }
+  .who article > div { display: contents; }
+  .who h3 { grid-column: 2; margin: 0; }
+  .who p { grid-column: 1 / -1; margin: 0; }
+  .who-ico { width: 46px; height: 46px; }
+  .who-ico svg { width: 23px; height: 23px; }
+
+  /* Методички — статичная картинка на всю ширину, целиком */
+  .books-band { padding: 0; }
+  .books-wide { border-radius: 0; box-shadow: none; }
+  .books-wide::after { display: none; }
+  .books-wide img { height: auto; object-fit: initial; animation: none; }
+
+  /* 6 шагов: зигзаг, как маршрут на карте — фото то слева, то справа */
+  .path { gap: 4px; }
+  .path::before { display: none; }
+  .path li { grid-template-columns: 104px minmax(0, 1fr); padding: 6px 0; }
+  .path li:nth-of-type(even) { grid-template-columns: minmax(0, 1fr) 104px; }
+  .path li:nth-of-type(even) .path-dot { grid-column: 2; }
+  .path li:nth-of-type(even) i, .path li:nth-of-type(even) p { grid-column: 1; text-align: right; justify-self: end; }
+  .path li:nth-of-type(even).reveal { translate: 26px 0; }
+  .path-dot { width: 104px; height: 104px; z-index: 2; }
+  .path p { max-width: 190px; }
+  .route { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; overflow: visible; }
+  .route .line { fill: none; stroke: var(--accent); stroke-width: 2; stroke-dasharray: 6 7; stroke-linecap: round; opacity: .6; }
+  .route .arrow { fill: var(--accent); }
+}
+
+/* страница никогда не прокручивается вбок */
+html { overflow-x: hidden; }
+@media (max-width: 699px) { .path li { position: relative; z-index: 1; } }
