@@ -399,8 +399,7 @@ blockquote p + p { margin-top: 8px; }
 .stat { align-items: center; }
 .stat b { font-variant-numeric: lining-nums; font-feature-settings: "lnum" 1; line-height: .9; }
 
-/* Цифры 14 и 5: шрифт Lora с ровными (не «свисающими») цифрами */
-.stat b { font-family: "Lora", Georgia, serif; }
+
 
 /* «Кому подойдёт»: значки в мягких кругах, всё по центру */
 .who-ico { width: 56px; height: 56px; flex: none; border-radius: 50%; display: grid; place-items: center;
@@ -421,3 +420,44 @@ blockquote p + p { margin-top: 8px; }
 
 /* Главный заголовок — прямой (не курсив): без вычурной «Ф», спокойнее и дороже; курсивом остаётся только «Новое дело» */
 .h-display { font-style: normal; font-weight: 600; letter-spacing: -.02em; line-height: 1; }
+
+/* ============ Шрифты: только два семейства ============
+   Playfair Display — заголовки, цифры и акценты «Новое дело», «Марьям Гимкаева».
+   Inter — всё остальное: меню, подписи, пункты списков, кнопки, цитата. Без лишних курсивов. */
+.nav a, .num span, .who h3, .acc-title, .faq .acc-title, .mat-list h3, .steps h3,
+.stat span, .note, .price-product, .btn, .author-role, blockquote, .path p, .tg-chip {
+  font-family: var(--sans); font-style: normal;
+}
+.nav a { font-size: 14.5px; font-weight: 500; }
+.num span { font-size: 12.5px; font-weight: 500; line-height: 1.25; }
+.who h3, .mat-list h3, .steps h3 { font-weight: 600; letter-spacing: -.01em; }
+.who h3 { font-size: 18px; }
+.steps h3 { font-size: 17px; }
+.mat-list h3 { font-size: 15.5px; }
+.acc-title { font-weight: 500; font-size: 16px; }
+.btn { font-weight: 600; font-size: 16px; letter-spacing: -.005em; }
+.stat span { font-size: 13px; font-weight: 500; }
+.note { font-size: 14px; color: var(--muted); }
+.price-product { font-size: 15px; font-weight: 500; opacity: .9; }
+blockquote { font-size: 15.5px; line-height: 1.6; color: var(--ink); }
+@media (min-width: 900px) {
+  .num span { font-size: 15px; }
+  .who h3 { font-size: 19px; }
+  .steps h3 { font-size: 18px; }
+  .mat-list h3 { font-size: 16.5px; }
+  .acc-title { font-size: 18px; }
+  .faq .acc-title { font-size: 17px; }
+  .btn { font-size: 17px; }
+  .note { font-size: 15px; }
+  blockquote { font-size: 16.5px; }
+  .price-bar .btn { font-size: 18px; }
+}
+
+/* Цифры 14 и 5 — над подписью (так «хвосты» у цифр Playfair не сбивают выравнивание) */
+.stat { flex-direction: column; align-items: center; text-align: center; gap: 4px; }
+.stat b { font-family: var(--serif); }
+@media (min-width: 700px) {
+  .stat { flex-direction: column; gap: 6px; text-align: center; }
+  .stat span { font-size: 14px; }
+}
+@media (min-width: 700px) { .stat-duo { border-radius: 28px; padding: 14px 40px; } }
