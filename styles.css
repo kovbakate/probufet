@@ -553,9 +553,14 @@ blockquote { font-size: 15.5px; line-height: 1.6; color: var(--ink); }
 /* ===================== Мобильная версия, проход 2 ===================== */
 
 /* Цифры 3 / 8 / 6: ровные цифры Inter (у Playfair цифры «прыгают» вверх-вниз) и выравнивание по верху */
+.lbl-full { font-style: normal; }
+/* Телефон — как на референсе: курсивная цифра и короткая подпись в одну строку, по общей линии текста */
 @media (max-width: 699px) {
-  .num { justify-content: flex-start; }
-  .num b { font-family: var(--sans); font-style: normal; font-weight: 600; letter-spacing: -.03em; font-size: 38px; line-height: 1; }
+  .lbl-full { display: none; }
+  .num { flex-direction: row; align-items: baseline; justify-content: center; gap: 5px; padding: 14px 2px; }
+  .num b { font-family: var(--serif); font-style: italic; font-weight: 700; font-size: 34px; line-height: 1; color: var(--ink); background: none; -webkit-text-fill-color: currentColor; letter-spacing: 0; }
+  .num span { max-width: none; text-align: left; font-family: var(--serif); font-style: normal; font-weight: 500; font-size: 13px; line-height: 1.15; color: var(--ink); }
+  .num:nth-child(3) span { max-width: 60px; }
 }
 
 /* Фото боксов — карточки в белой рамке, слегка повёрнуты, лента едет медленнее */
