@@ -9,7 +9,7 @@
   --accent-deep: #B8441A;
   --accent-soft: #F6E2D4;
   --serif: "Playfair Display", Georgia, "Times New Roman", serif;
-  --sans: "Inter", -apple-system, system-ui, "Segoe UI", sans-serif;
+  --sans: "Golos Text", "Inter", -apple-system, system-ui, "Segoe UI", sans-serif;
   --tabbar-h: 64px;
   --safe-bottom: env(safe-area-inset-bottom, 0px);
 }

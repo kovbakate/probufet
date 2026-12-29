@@ -11,7 +11,7 @@
   --accent-deep: #B8441A;
   --accent-soft: #F6E2D4;
   --serif: "Playfair Display", Georgia, "Times New Roman", serif;
-  --sans: "Inter", -apple-system, system-ui, "Segoe UI", sans-serif;
+  --sans: "Golos Text", "Inter", -apple-system, system-ui, "Segoe UI", sans-serif;
   --grad: linear-gradient(180deg, #E8692A 0%, var(--accent) 55%, var(--accent-deep) 100%);
   --orange-band: linear-gradient(100deg, #E2601F 0%, #EA7A33 50%, #D95A1C 100%);
 }
@@ -619,4 +619,27 @@ html { overflow-x: hidden; }
   .path li + li { margin-top: -8px; }
   /* текст шагов на «подложке» цвета фона — пунктир проходит под ним и не мешает читать */
   .path i, .path p { background: var(--bg-2); padding: 0 6px; margin-inline: -6px; border-radius: 6px; width: fit-content; }
+}
+
+/* ============ Шрифты как в мини-приложении ============
+   Playfair — заголовки, названия пунктов, меню и кнопки; Golos Text — обычный текст. */
+.nav a, .who h3, .acc-title, .mat-list h3, .steps h3, .btn, .price-product {
+  font-family: var(--serif); font-style: normal;
+}
+.nav a { font-size: 15.5px; font-weight: 500; }
+.who h3 { font-size: 20px; font-weight: 600; letter-spacing: 0; }
+.acc-title { font-size: 17.5px; font-weight: 500; }
+.faq .acc-title { font-family: var(--serif); font-size: 17px; font-weight: 500; }
+.mat-list h3 { font-size: 17px; font-weight: 600; letter-spacing: 0; }
+.steps h3 { font-size: 19px; font-weight: 600; letter-spacing: 0; }
+.btn { font-weight: 600; font-size: 17px; letter-spacing: 0; }
+.price-product { font-style: italic; font-size: 18px; }
+@media (min-width: 900px) {
+  .who h3 { font-size: 21px; }
+  .acc-title { font-size: 21px; }
+  .faq .acc-title { font-size: 18.5px; }
+  .mat-list h3 { font-size: 18px; }
+  .steps h3 { font-size: 21px; }
+  .btn { font-size: 18px; }
+  .price-bar .btn { font-size: 19px; }
 }

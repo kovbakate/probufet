@@ -14,7 +14,7 @@
   --off: #8A7F77; --off-soft: #EFE9E3;
   --bad: #B23A26; --bad-soft: #F8E1DC;
   --serif: "Playfair Display", Georgia, serif;
-  --sans: "Inter", -apple-system, system-ui, sans-serif;
+  --sans: "Golos Text", "Inter", -apple-system, system-ui, sans-serif;
   --grad: linear-gradient(180deg, #E5672A 0%, var(--accent) 55%, var(--accent-deep) 100%);
 }
 * { box-sizing: border-box; }
