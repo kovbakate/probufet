@@ -727,3 +727,14 @@ blockquote { font-family: var(--serif); font-style: italic; font-weight: 500; fo
 blockquote .sign { font-family: var(--serif); font-style: italic; font-weight: 600; font-size: 20px; transform: none; color: var(--accent); }
 @media (min-width: 900px) { blockquote { font-size: 20px; } blockquote .sign { font-size: 22px; } }
 @media (max-width: 699px) { blockquote { font-size: 17px; } }
+
+/* Большая оранжевая кавычка в начале цитаты Марьям */
+blockquote { position: relative; padding-top: 38px; }
+blockquote::before { content: "\201C"; display: block; position: absolute; top: -10px; left: -4px; font-family: var(--serif); font-style: normal; font-weight: 700; font-size: 84px; line-height: 1; color: var(--accent); }
+@media (max-width: 699px) {
+  blockquote { padding-top: 44px; }
+  blockquote::before { display: block; top: -4px; left: 14px; font-size: 76px; }
+}
+blockquote { padding-top: 50px; }
+blockquote::before { font-size: 130px; top: -22px; }
+@media (max-width: 699px) { blockquote { padding-top: 54px; } blockquote::before { font-size: 112px; top: -14px; } }
