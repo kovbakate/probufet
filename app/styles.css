@@ -318,3 +318,14 @@ body.no-tabbar .screen { padding-bottom: calc(var(--safe-bottom) + 32px); }
 
 /* Как на сайте: главный заголовок прямой, «Новое дело» — курсивом */
 .hero .title { font-style: normal; font-weight: 600; letter-spacing: -.02em; }
+
+/* ============ Оранжевый как на референсе — ярче и сочнее ============ */
+:root {
+  --accent: #EE5A1F;
+  --accent-deep: #D94A17;
+  --accent-soft: #FCE4D6;
+  --grad: linear-gradient(180deg, #F56C2C 0%, #EE5A1F 60%, #E24F1A 100%);
+  --orange-band: linear-gradient(100deg, #EC581D 0%, #F37435 50%, #EB571C 100%);
+}
+
+.btn { background: var(--grad); }
