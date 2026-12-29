@@ -721,3 +721,9 @@ blockquote .sign::before { content: "— "; }
   blockquote { padding: 18px 18px 14px; font-size: 22px; }
   blockquote::before { display: none; }
 }
+
+/* Цитата Марьям — тем же курсивом Playfair, что и пункты программы (рукописный шрифт убран) */
+blockquote { font-family: var(--serif); font-style: italic; font-weight: 500; font-size: 18px; line-height: 1.5; color: var(--ink); letter-spacing: 0; }
+blockquote .sign { font-family: var(--serif); font-style: italic; font-weight: 600; font-size: 20px; transform: none; color: var(--accent); }
+@media (min-width: 900px) { blockquote { font-size: 20px; } blockquote .sign { font-size: 22px; } }
+@media (max-width: 699px) { blockquote { font-size: 17px; } }
