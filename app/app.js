@@ -142,7 +142,6 @@ function renderHome() {
       <img src="img/hero.jpg" alt="Фуршетные боксы">
       <div class="hero-text">
         <h1 class="title">Фуршетные<br>боксы</h1>
-        <p class="kicker">Новое дело</p>
       </div>
     </div>
 
