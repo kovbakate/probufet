@@ -703,3 +703,21 @@ html { overflow-x: hidden; }
   .buy-col { flex-direction: row; align-items: center; gap: 22px; min-width: 0; width: auto; }
   .buy-col .btn { width: auto; }
 }
+
+/* ============ Цитата Марьям — как будто написана от руки ============ */
+blockquote {
+  font-family: "Caveat", "Segoe Print", cursive; font-style: normal; font-weight: 500;
+  font-size: 23px; line-height: 1.3; color: #3A2A20; letter-spacing: .005em;
+  border-left: 0; padding-left: 0;
+}
+blockquote p + p { margin-top: 10px; }
+blockquote .sign { margin-top: 12px; text-align: right; font-weight: 700; font-size: 30px; color: var(--accent); transform: rotate(-4deg); transform-origin: right center; }
+blockquote .sign::before { content: "— "; }
+@media (min-width: 900px) {
+  blockquote { font-size: 26px; }
+  blockquote .sign { font-size: 34px; margin-right: 20px; }
+}
+@media (max-width: 699px) {
+  blockquote { padding: 18px 18px 14px; font-size: 22px; }
+  blockquote::before { display: none; }
+}
