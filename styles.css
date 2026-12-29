@@ -461,3 +461,57 @@ blockquote { font-size: 15.5px; line-height: 1.6; color: var(--ink); }
   .stat span { font-size: 14px; }
 }
 @media (min-width: 700px) { .stat-duo { border-radius: 28px; padding: 14px 40px; } }
+
+/* ===================== МОБИЛЬНАЯ ВЕРСИЯ (до 699px) ===================== */
+@media (max-width: 699px) {
+  /* Первый экран: текст слева, фото боксов справа — как на компьютере */
+  .hero { min-height: 470px; display: flex; align-items: center; }
+  .hero-img { position: absolute; top: 0; right: 0; bottom: 0; left: auto; height: 100%; width: auto; max-width: none; margin: 0; z-index: 0;
+    animation: heroPhoto 1.4s .1s var(--ease) both, heroDrift 20s 1.6s ease-in-out infinite alternate; transform-origin: 80% 60%; }
+  .hero::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background: linear-gradient(90deg, var(--bg) 0%, rgba(251,244,236,.96) 46%, rgba(251,244,236,.6) 62%, rgba(251,244,236,0) 80%); }
+  .hero-in { width: 100%; padding-top: 26px; padding-bottom: 28px; }
+  .hero-text { max-width: 64%; }
+  .h-display { font-size: 38px; }
+  .kicker { font-size: 25px; gap: 10px; }
+  .kicker::after { width: 30px; }
+  .hero-sub { font-size: 13.5px; margin-top: 10px; }
+  .hero-sub + .hero-sub { font-size: 12.5px; }
+  .hero .btn { margin-top: 16px; min-height: 44px; padding: 8px 22px; }
+
+  /* Цифры 3 / 8 / 6: крупная цифра сверху, подпись под ней */
+  .num { flex-direction: column; gap: 6px; padding: 16px 4px 14px; }
+  .num b { font-size: 42px; background: linear-gradient(180deg, #EA7A33, var(--accent-deep)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .num span { max-width: 104px; text-align: center; font-size: 12px; line-height: 1.25; color: var(--muted); }
+
+  /* Марьям: большое фото на всю ширину, ниже имя, цитата — в карточке */
+  .author { padding-bottom: 22px; }
+  .author-grid { grid-template-columns: 1fr; }
+  .author-photo img { aspect-ratio: .9; object-position: 50% 35%; }
+  .author-head { padding: 18px 20px 0; }
+  .h-author { font-size: 38px; }
+  .author-role { font-size: 14.5px; }
+  blockquote { position: relative; margin-top: 16px; padding: 22px 18px 18px; border-left: 0; border-radius: 16px; background: var(--paper);
+    box-shadow: 0 8px 22px rgba(90, 45, 20, .08); font-size: 15px; }
+  blockquote::before { content: "\201C"; position: absolute; top: -18px; left: 16px; font-family: var(--serif); font-size: 64px; line-height: 1; color: var(--accent); }
+
+  /* Меню, Техкарты, Калькулятор: крупно, камера медленно проезжает по трём методичкам */
+  .books-band { padding: 0 20px; }
+  .books-wide img { width: 100%; height: 300px; object-fit: cover; transform: none; animation: panBooks 14s ease-in-out infinite alternate; }
+  @keyframes panBooks { from { object-position: 0% 50%; } to { object-position: 100% 50%; } }
+
+  /* 6 шагов: вертикальный путь с пунктиром через центры фото */
+  .path { grid-template-columns: 1fr; gap: 0; position: relative; margin-top: 18px; }
+  .path::before { content: ""; position: absolute; left: 44px; top: 30px; bottom: 30px; border-left: 2px dashed var(--accent); opacity: .5; }
+  .path li { display: grid; grid-template-columns: 88px 1fr; grid-template-rows: auto auto; column-gap: 16px; align-items: center; text-align: left; padding: 15px 0; }
+  .path-dot { grid-row: 1 / span 2; position: relative; z-index: 1; width: 88px; height: 88px; box-shadow: 0 0 0 5px var(--bg-2), 0 10px 22px rgba(90, 45, 20, .16); }
+  .path i { align-self: end; margin: 0; font-size: 22px; }
+  .path p { align-self: start; max-width: none; font-size: 15px; }
+  .path li.reveal { translate: -26px 0; }
+  .path li.reveal.in { translate: none; }
+}
+@keyframes heroDrift { from { scale: 1; } to { scale: 1.07; } }
+
+/* Анимации появления — заметнее */
+.reveal { translate: 0 30px; transition: opacity .8s var(--ease), translate .8s var(--ease); transition-delay: var(--d, 0s); }
+.reveal.in { translate: none; }
